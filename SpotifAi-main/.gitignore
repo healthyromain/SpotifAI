@@ -1,0 +1,39 @@
+# Configuration des secrets
+config/secret.php
+.env
+*.env
+.env.local
+.env.production
+
+# Clés API et mots de passe
+api_keys.php
+secret.php
+private_keys/
+
+# Logs sensibles
+*.log
+logs/
+
+# Fichiers temporaires
+tmp/
+temp/
+cache/
+
+# Données utilisateur (uploads)
+data/covers/
+data/music/
+data/podcasts/
+data/profile/
+assets/cover/
+assets/audio/
+
+# Base de données
+*.db
+*.sqlite
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker pour phpMyAdmin pour Romain parce qu'il est en arm64
+docker-compose.override.yml

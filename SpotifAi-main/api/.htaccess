@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /api/
+
+# Rediriger toutes les requêtes vers le bon contrôleur
+RewriteRule ^user/(.*)$ user/index.php [L,QSA]
+RewriteRule ^music/(.*)$ music/index.php [L,QSA]
+RewriteRule ^podcast/(.*)$ podcast/index.php [L,QSA]
+RewriteRule ^playlists/(.*)$ playlists/index.php [L,QSA]
+RewriteRule ^cover/(.*)$ cover/index.php [L,QSA]
+RewriteRule ^player/(.*)$ player/index.php [L,QSA]

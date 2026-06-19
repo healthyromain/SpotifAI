@@ -1,0 +1,105 @@
+/*Appliquer le fond image au body pour ces pages*/
+body:has(.connexion-page),
+body:has(.inscription-page) {
+  background: url("../img/background.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+/*Pages avec fond image et centrage vertical*/
+.connexion-page,
+.inscription-page {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: white;
+  background: transparent;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 0.5rem;
+}
+
+/*Cartes de formulaire avec bordure bleue*/
+.login-card,
+.register-card {
+  background: linear-gradient(#000000 0%, #1f1f1f 100%);
+  padding: 2rem;
+  border-radius: 19.5px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border: 3px solid #0765c3;
+  background-clip: padding-box;
+}
+
+.login-card h1,
+.register-card h1 {
+  margin-bottom: 1rem;
+}
+
+/*Labels alignés à gauche pour les champs*/
+.login-form label,
+.register-form label {
+  display: block;
+  text-align: left;
+  margin-top: 1rem;
+  color: white;
+  font-size: 0.9rem;
+}
+
+/*Champs de saisie avec fond transparent*/
+.login-form input,
+.register-form input {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  margin-top: 0.3rem;
+}
+
+/*Bouton de soumission pleine largeur*/
+.btn-primary {
+  background: #0765c3;
+  border: none;
+  color: white;
+  padding: 0.8rem;
+  border-radius: 999px;
+  width: 100%;
+  margin-top: 1.4rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/*Lien "Mot de passe oublié" en rouge*/
+.forgot-password {
+  display: block;
+  margin-top: 1rem;
+  color: #ff3b3b;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+  color: #ff5555;
+  text-decoration: underline;
+}
+
+/*Animation d'apparition verticale douce*/
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

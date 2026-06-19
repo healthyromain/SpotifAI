@@ -1,0 +1,163 @@
+/*Appliquer le fond image au body pour cette page*/
+body:has(.verification-container) {
+  background: url("../img/background.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+/*Conteneur principal centré verticalement et horizontalement*/
+.verification-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  text-align: center;
+  padding: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+/*Icône de succès circulaire avec animation*/
+.success-icon {
+  width: 70px;
+  height: 70px;
+  background: #4765c5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+  position: relative;
+  top: -8px;
+  transition: top 0.12s ease;
+  animation: bounce 0.6s ease-in-out;
+}
+
+.success-icon::after {
+  content: "✓";
+  color: white;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+/*Titre principal de vérification*/
+.verification-title {
+  font-size: 2rem;
+  color: #000000;
+  font-weight: 600;
+  margin: 0.2rem 0;
+}
+
+/*Message descriptif sous le titre*/
+.verification-message {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  max-width: 500px;
+  line-height: 1.4;
+}
+
+/*Conteneur des boutons d'action*/
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s ease, transform 0.08s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #0765c3;
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(29, 185, 84, 0.3);
+}
+
+/*Bouton secondaire avec bordure bleue*/
+.btn-secondary {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #007fff;
+}
+
+.btn-secondary:hover {
+  background: #0765c3;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/*Bloc de détails avec bordure bleue*/
+.verification-details {
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 2px solid #007fff;
+  padding: 1rem;
+  margin: 0.2rem 0;
+  max-width: 400px;
+  box-sizing: border-box;
+}
+
+.verification-details h3 {
+  color: #000000;
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+
+.verification-details p {
+  color: #333333;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+  .verification-title {
+    font-size: 2rem;
+  }
+  .action-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  .btn-primary,
+  .btn-secondary {
+    width: 200px;
+  }
+  .success-icon {
+    top: -4px;
+  }
+  .verification-container {
+    min-height: calc(100vh - 56px);
+  }
+  .verification-details {
+    max-width: 360px;
+    padding: 0.9rem;
+  }
+}
+
+/*Animation d'apparition verticale douce*/
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

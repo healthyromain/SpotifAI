@@ -1,0 +1,301 @@
+/*Décale la page pour laisser la sidebar visible*/
+.abonnement-page {
+  margin-left: 220px;
+  box-sizing: border-box;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/*PC*/
+@media (max-width: 1000px) {
+  .abonnement-page {
+    margin-left: 180px;
+  }
+}
+/*Tablette*/
+@media (max-width: 800px) {
+  .abonnement-page {
+    margin-left: 140px;
+  }
+}
+/*Mobile*/
+@media (max-width: 600px) {
+  .abonnement-page {
+    margin-left: 80px;
+    padding: 1rem;
+  }
+}
+
+.abonnement-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.abonnement-inner > h2 {
+  margin: 0 0 0.8rem 8px;
+  margin-left: -60px;
+  padding-left: 1.2rem;
+  color: #8bc5ea;
+}
+
+/*Bandeau hero qui s'aligne avec la sidebar*/
+.abonnement-banner {
+  position: relative;
+  margin: 0;
+  margin-left: -220px;
+  margin-top: -60px;
+  padding: 2rem;
+  padding-left: calc(220px + 2rem);
+  padding-top: calc(60px + 2rem);
+  padding-bottom: 20px;
+  box-sizing: border-box;
+  z-index: 1;
+  height: 120px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.abonnement-banner::before {
+  display: none;
+}
+
+/*Groupe de boutons d'actions sur le bandeau*/
+.banner-buttons {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  margin-left: 0;
+}
+
+/*Bouton principal coloré*/
+.banner-btn {
+  padding: 12px 28px;
+  border: 2px solid #ff10f0;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #3b9aff;
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 16, 240, 0.18),
+    inset 0 2px 6px rgba(255, 255, 255, 0.06);
+}
+
+.banner-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+/*Section des cartes d'abonnement*/
+.plans {
+  margin-top: 2rem;
+  margin-left: -20px;
+}
+
+/*Grille responsive pour les plans*/
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-left: -65px;
+  padding: 0 1rem;
+}
+
+/*Carte avec bordure dégradée*/
+.plan-card {
+  position: relative;
+  background: linear-gradient(145deg, #1f1f1f 0%, #0a0a0a 100%);
+  padding: 1.5rem 1rem;
+  border-radius: 12px;
+  text-align: center;
+  color: #e9f4ff;
+  border: 2px solid transparent;
+  background-image: linear-gradient(145deg, #1f1f1f 0%, #0a0a0a 100%),
+    linear-gradient(145deg, #0765c3, #ff10f0);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(7, 101, 195, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(7, 101, 195, 0.3);
+}
+
+.plan-card h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #3b9aff, #ff10f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.plan-card h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  color: #b3b3b3;
+  font-weight: 500;
+}
+
+.plan-card p {
+  font-size: 0.85rem;
+  color: #dfefff;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  min-height: 60px;
+}
+
+.plan-price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #3b9aff;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.plan-action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*Bouton d'action sur chaque plan*/
+.plan-action .btn-small {
+  padding: 10px 28px;
+  font-size: 0.95rem;
+  border-radius: 25px;
+  background: #0765c3;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+  max-width: 200px;
+}
+
+.plan-action .btn-small:hover {
+  background: #055aa0;
+  transform: scale(1.05);
+}
+
+.plan-icon {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 0 0 10px 0;
+  object-fit: cover;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 700px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+  .abonnement-page {
+    margin-left: 60px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .abonnement-banner {
+    height: 220px;
+    padding: 1rem;
+    margin-left: -60px;
+    padding-left: calc(60px + 1rem);
+  }
+  .plan-card {
+    padding: 0.28rem;
+  }
+  .plan-card .btn-small {
+    height: 24px;
+    padding: 0 0.35rem;
+  }
+  .banner-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .banner-btn {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+/*Tableau comparatif des offres*/
+.advantages {
+  margin-top: 2rem;
+  margin-left: -60px;
+  padding: 1rem 1.2rem 2rem 1.2rem;
+}
+.advantages h2 {
+  margin: 0 0 0.8rem 8px;
+  color: #8bc5ea;
+}
+.advantages-table {
+  background: linear-gradient(180deg, #0b0b0b 0%, #141414 100%);
+  border: 3px solid #0765c3;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+.advantages-row {
+  display: grid;
+  grid-template-columns: 1fr 100px 100px 100px 100px;
+  gap: 0;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 2px solid rgba(7, 101, 195, 0.08);
+}
+.advantages-head {
+  background: rgba(7, 101, 195, 0.06);
+  color: #9fc9ff;
+  font-weight: 600;
+}
+.adv-feature {
+  padding-left: 3px;
+  color: #e8eef8;
+}
+.adv-col {
+  text-align: center;
+}
+.adv-ok {
+  color: #8fe08f;
+  font-weight: 700;
+}
+.adv-no {
+  color: #ff6b6b;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .advantages-row {
+    grid-template-columns: 1fr 80px 80px 80px 80px;
+    padding: 8px;
+  }
+  .advantages {
+    margin-left: 60px;
+  }
+}
+
+/*Animation d'apparition verticale douce*/
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

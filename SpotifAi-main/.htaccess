@@ -1,0 +1,15 @@
+RewriteEngine On
+RewriteBase /
+
+# Rediriger les requêtes API vers les bons contrôleurs
+RewriteRule ^api/user/(.*)$ api/user/index.php [L,QSA]
+RewriteRule ^api/music/(.*)$ api/music/index.php [L,QSA]
+RewriteRule ^api/podcast/(.*)$ api/podcast/index.php [L,QSA]
+RewriteRule ^api/playlists/(.*)$ api/playlists/index.php [L,QSA]
+RewriteRule ^api/cover/(.*)$ api/cover/index.php [L,QSA]
+RewriteRule ^api/player/(.*)$ api/player/index.php [L,QSA]
+
+# Gestion des pages principales
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^/]+)/?$ index.php?page=$1 [L,QSA]

@@ -1,0 +1,537 @@
+/*En-tête de la page bibliothèque*/
+.library-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1rem 2rem;
+}
+
+.library-header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  margin-left: 0.5rem;
+}
+
+/*Barre de contrôles avec filtres et recherche*/
+.library-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/*Filtres*/
+.filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pill {
+  background: #3b9aff;
+  border: 2px solid #ff10f0;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(255, 16, 240, 0.18),
+    inset 0 2px 6px rgba(255, 255, 255, 0.06);
+}
+
+.pill:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.pill.active {
+  background: #ff10f0;
+  border: 2px solid #ff10f0;
+  color: #fff;
+}
+
+/*Barre de recherche*/
+.search-area {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/*Wrapper stylisé pour l'input de recherche*/
+.search-wrapper {
+  margin-top: 39px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 300px;
+  min-width: 300px;
+  height: 37px;
+  padding: 12px 20px;
+  background: #4765c5;
+  border: 2px solid #007fff;
+  border-radius: 36px;
+  box-shadow: 0 14px 40px rgba(71, 101, 197, 0.22);
+}
+
+.search-wrapper svg {
+  width: 20px;
+  height: 20px;
+  opacity: 0.98;
+  flex: 0 0 auto;
+}
+
+.search-bar-biblio {
+  background: #4765c5;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 15px;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+  line-height: 1;
+}
+
+.search-bar-biblio::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/*Colonne avec boutons créer/trier*/
+.create-column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/*Boutons créer playlist et trier*/
+.btn-create,
+.btn-sort {
+  background: #4765c5;
+  border: 2px solid #007fff;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-sort:hover,
+.btn-create:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+/*Grille responsive pour afficher les albums*/
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.2rem;
+  padding: 1rem 2rem;
+}
+
+/*Carte d'album cliquable*/
+.album-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/*Covers d'album avec ombre et animation hover*/
+.album-cover {
+  width: 150px;
+  height: 150px;
+  background: #2f2f2f;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  margin-bottom: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.album-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.play-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.album-card:hover .play-overlay {
+  opacity: 1;
+}
+
+.play-btn {
+  background: #055aa0;
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.play-btn:hover {
+  transform: scale(1.1);
+}
+
+.album-card:hover .album-cover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+.album-info {
+  width: 150px;
+}
+
+.album-title {
+  font-size: 0.9rem;
+  color: #e6e6e6;
+  font-weight: 600;
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  margin-bottom: 4px;
+}
+
+.album-subtitle {
+  font-size: 0.8rem;
+  color: #b3b3b3;
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+@media (max-width: 1200px) {
+  .library-header {
+    margin: 1rem 1.5rem;
+  }
+  .library-header h1 {
+    font-size: 1.5rem;
+  }
+  .search-wrapper {
+    width: 280px;
+    min-width: 280px;
+  }
+  .library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .library-header {
+    margin: 0.9rem 1.2rem;
+  }
+  .library-header h1 {
+    font-size: 1.4rem;
+  }
+  .pill {
+    padding: 7px 14px;
+    font-size: 0.85rem;
+  }
+  .search-wrapper {
+    width: 250px;
+    min-width: 250px;
+    padding: 10px 18px;
+    height: 34px;
+  }
+  .search-bar-biblio {
+    font-size: 14px;
+  }
+  .btn-create,
+  .btn-sort {
+    padding: 7px 12px;
+    font-size: 0.9rem;
+  }
+  .library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+  }
+  .album-cover {
+    width: 140px;
+    height: 140px;
+  }
+  .album-info {
+    width: 140px;
+  }
+  .album-title {
+    max-width: 140px;
+  }
+  .album-subtitle {
+    max-width: 140px;
+  }
+}
+
+@media (max-width: 700px) {
+  .library-header {
+    margin: 0.8rem 1rem;
+  }
+  .library-header h1 {
+    font-size: 1.3rem;
+  }
+  .library-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .filter-pills {
+    gap: 0.5rem;
+  }
+  .pill {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+  .search-wrapper {
+    width: 100%;
+    min-width: 100%;
+    margin-top: 20px;
+    padding: 9px 16px;
+    height: 32px;
+  }
+  .search-bar-biblio {
+    font-size: 13px;
+  }
+  .btn-create,
+  .btn-sort {
+    padding: 6px 11px;
+    font-size: 0.85rem;
+  }
+  .library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.9rem;
+    padding: 0.8rem 1rem;
+  }
+  .album-cover {
+    width: 120px;
+    height: 120px;
+  }
+  .album-info {
+    width: 120px;
+  }
+  .album-title {
+    font-size: 0.85rem;
+    max-width: 120px;
+  }
+  .album-subtitle {
+    font-size: 0.75rem;
+    max-width: 120px;
+  }
+  .play-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .library-header {
+    margin: 0.7rem 0.8rem;
+  }
+  .library-header h1 {
+    font-size: 1.2rem;
+    margin-left: 0.3rem;
+  }
+  .filter-pills {
+    flex-wrap: wrap;
+  }
+  .pill {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+  }
+  .search-wrapper {
+    margin-top: 15px;
+    padding: 8px 14px;
+    height: 30px;
+  }
+  .search-wrapper svg {
+    width: 18px;
+    height: 18px;
+  }
+  .search-bar-biblio {
+    font-size: 12px;
+  }
+  .create-column {
+    gap: 5px;
+  }
+  .btn-create,
+  .btn-sort {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+  }
+  .library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 0.8rem;
+    padding: 0.7rem 0.8rem;
+  }
+  .album-cover {
+    width: 110px;
+    height: 110px;
+  }
+  .album-info {
+    width: 110px;
+  }
+  .album-title {
+    font-size: 0.8rem;
+    max-width: 110px;
+  }
+  .album-subtitle {
+    font-size: 0.7rem;
+    max-width: 110px;
+  }
+  .play-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .library-header {
+    margin: 0.6rem;
+  }
+  .library-header h1 {
+    font-size: 1.1rem;
+    margin-left: 0.2rem;
+  }
+  .pill {
+    padding: 4px 9px;
+    font-size: 0.7rem;
+  }
+  .search-wrapper {
+    margin-top: 12px;
+    padding: 7px 12px;
+    height: 28px;
+  }
+  .search-wrapper svg {
+    width: 16px;
+    height: 16px;
+  }
+  .search-bar-biblio {
+    font-size: 11px;
+  }
+  .btn-create,
+  .btn-sort {
+    padding: 5px 9px;
+    font-size: 0.75rem;
+  }
+  .library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+    gap: 0.7rem;
+    padding: 0.6rem;
+  }
+  .album-cover {
+    width: 95px;
+    height: 95px;
+  }
+  .album-info {
+    width: 95px;
+  }
+  .album-title {
+    font-size: 0.75rem;
+    max-width: 95px;
+  }
+  .album-subtitle {
+    font-size: 0.68rem;
+    max-width: 95px;
+  }
+  .play-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .library-header {
+    margin: 0.5rem;
+  }
+  .library-header h1 {
+    font-size: 1rem;
+    margin-left: 0.1rem;
+  }
+  .pill {
+    padding: 4px 8px;
+    font-size: 0.68rem;
+  }
+  .search-wrapper {
+    margin-top: 10px;
+    padding: 6px 10px;
+    height: 26px;
+  }
+  .btn-create,
+  .btn-sort {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+  .library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+    gap: 0.6rem;
+  }
+  .album-cover {
+    width: 85px;
+    height: 85px;
+  }
+  .album-info {
+    width: 85px;
+  }
+  .album-title {
+    font-size: 0.7rem;
+    max-width: 85px;
+  }
+  .album-subtitle {
+    font-size: 0.65rem;
+    max-width: 85px;
+  }
+  .play-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+  }
+}
+
+/*Animation d'apparition verticale douce*/
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

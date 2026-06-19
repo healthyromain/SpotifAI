@@ -1,0 +1,298 @@
+/*Page paramètres décalée pour la sidebar*/
+.settings-page {
+  margin-left: 150px;
+  min-height: calc(100vh - 76px - 100px);
+  padding: 2rem 3rem 3rem 3rem;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.settings-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.settings-inner h1 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+/*Messages génériques*/
+.flash {
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+}
+
+.flash-info {
+  background: rgba(182, 29, 185, 0.28);
+  color: #055aa0;
+  border: 1px solid rgba(182, 29, 185, 0.28);
+}
+.flash-success {
+  background: rgba(182, 29, 185, 0.28);
+  color: #055aa0;
+  border: 1px solid rgba(182, 29, 185, 0.28);
+}
+.flash-danger {
+  background: rgba(182, 29, 185, 0.28);
+  color: #055aa0;
+  border: 1px solid rgba(255, 100, 100, 0.25);
+}
+
+/*Bloc de section*/
+.settings-section {
+  background: #1c1c1c;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2.4rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeSlideIn 0.6s ease forwards;
+}
+
+.settings-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 0.5rem;
+}
+
+/*Ligne de formulaire responsive*/
+.settings-form .row {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+/*Colonne de champ paramètre*/
+.settings-form .col {
+  flex: 1 1 420px;
+  min-width: 280px;
+}
+
+/*Labels des champs*/
+.settings-form label {
+  display: block;
+  font-size: 1rem;
+  margin-top: 1rem;
+  color: #b3b3b3;
+}
+
+/*Champs de saisie stylisés*/
+.settings-form input[type="text"],
+.settings-form input[type="email"],
+.settings-form input[type="password"] {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #2a2a2a;
+  color: #ffffff;
+  font-size: 1rem;
+  transition: border 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+/* Forcer le style pour l'auto-complétion (enlever le jaune du navigateur) */
+.settings-form input:-webkit-autofill,
+.settings-form input:-webkit-autofill:hover,
+.settings-form input:-webkit-autofill:focus,
+.settings-form input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #2a2a2a inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.settings-form input:focus {
+  outline: none;
+  border-color: #055aa0;
+  box-shadow: 0 0 0 6px rgba(182, 29, 185, 0.28);
+  background: #303030;
+}
+
+/* Conteneur pour le champ mot de passe avec bouton œil */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 3rem;
+}
+
+/* Bouton œil */
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b3b3b3;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.toggle-password:hover {
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.toggle-password:active {
+  transform: scale(0.95);
+}
+
+.toggle-password svg {
+  width: 20px;
+  height: 20px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Animation de rotation pour le changement d'icône */
+.toggle-password.toggling .eye-icon,
+.toggle-password.toggling .eye-off-icon {
+  animation: eyeRotate 0.3s ease;
+}
+
+@keyframes eyeRotate {
+  0% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  50% {
+    opacity: 0;
+    transform: rotate(90deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+/*Bouton secondaire*/
+.btn-small {
+  display: inline-block;
+  padding: 0.32rem 0.7rem;
+  border-radius: 12px;
+  background: #0765c3;
+  border-color: #055aa0;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/*Bouton principal bleu*/
+.btn-primary {
+  background: #0765c3;
+  border-color: #055aa0;
+  color: white;
+  padding: 0.42rem 0.45rem;
+}
+
+.btn-primary:hover,
+.btn-small:hover {
+  background: #0765c3;
+  transform: translateY(-2px);
+}
+
+/*Bouton danger (suppression/déconnexion)*/
+.btn-danger {
+  background: transparent;
+  color: #ff3b3b;
+  border: 1px solid rgba(255, 100, 100, 0.25);
+  border-radius: 20px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-danger:hover {
+  background: rgba(255, 100, 100, 0.06);
+  transform: translateY(-2px);
+}
+
+/*Bloc de boutons d'action en bas de page*/
+.settings-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.inline-form {
+  margin: 0;
+}
+
+/*Animation d'apparition verticale douce*/
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.settings-section.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+@media (max-width: 900px) {
+  .settings-page {
+    padding: 2rem 1.5rem;
+    margin-left: 0;
+  }
+  .settings-inner {
+    max-width: 100%;
+  }
+  .settings-inner h1 {
+    font-size: 2rem;
+    margin-bottom: 1.6rem;
+  }
+  .settings-section {
+    padding: 1.6rem;
+  }
+  .settings-form .col {
+    flex: 1 1 100%;
+  }
+  .settings-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 600px) {
+  .settings-inner h1 {
+    font-size: 1.8rem;
+  }
+  .settings-section h2 {
+    font-size: 1.2rem;
+  }
+  .btn-primary,
+  .btn-small,
+  .btn-danger {
+    font-size: 0.9rem;
+  }
+}

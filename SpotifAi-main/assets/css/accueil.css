@@ -1,0 +1,769 @@
+/*Bloc principal, décalé pour laisser la sidebar*/
+.accueil {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 1rem 0.5rem;
+  margin-left: 200px;
+  box-sizing: border-box;
+  min-height: calc(100vh - 130px);
+}
+
+/*PC*/
+@media (max-width: 1000px) {
+  .accueil {
+    margin-left: 165px;
+  }
+}
+/*Tablette*/
+@media (max-width: 800px) {
+  .accueil {
+    margin-left: 125px;
+    gap: 2.5rem;
+    padding: 0.8rem 0.4rem;
+  }
+  .hero {
+    width: 480px;
+    height: 170px;
+    padding: 0.9rem;
+    border: 3px solid #0765c3;
+  }
+  .hero-cover {
+    width: 110px;
+    height: 110px;
+  }
+  .hero-info h1 {
+    font-size: 1.3rem;
+  }
+  .hero-info p {
+    font-size: 0.8rem;
+  }
+  .btn-lecture,
+  .btn-sabonner {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+  }
+  .filter-buttons {
+    margin-left: 20px;
+  }
+  .pill-home {
+    padding: 5px 9px;
+    font-size: 0.9rem;
+  }
+  .playlist-section h2 {
+    font-size: 1.05rem;
+  }
+  .playlist-section.popular .cover-btn {
+    flex: 0 0 220px;
+  }
+  .playlist-section.popular .cover-btn .cover-placeholder {
+    width: 70px;
+    height: 70px;
+  }
+  .playlist-section.popular .cover-btn .cover-title {
+    font-size: 0.9rem;
+  }
+}
+/*Mobile*/
+@media (max-width: 600px) {
+  .accueil {
+    margin-left: 70px;
+    gap: 1.8rem;
+  }
+  .hero {
+    width: 100%;
+    max-width: 380px;
+    padding: 0.7rem;
+  }
+  .hero-cover {
+    width: 90px;
+    height: 90px;
+  }
+  .hero-info h1 {
+    font-size: 1.1rem;
+  }
+  .hero-info p {
+    font-size: 0.75rem;
+  }
+  .btn-lecture,
+  .btn-sabonner {
+    padding: 0.45rem 1rem;
+    font-size: 0.85rem;
+  }
+  .filter-buttons {
+    margin-left: 5px;
+  }
+  .pill-home {
+    padding: 4px 8px;
+    font-size: 0.85rem;
+  }
+  .playlist-section h2 {
+    font-size: 0.95rem;
+  }
+  .playlist-section.popular .cover-btn {
+    flex: 0 0 100%;
+    max-width: 280px;
+  }
+}
+
+/*Pastille de filtre mise en avant*/
+.pill-home {
+  background: #3b9aff;
+  border: 3px solid #ff10f0;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(255, 16, 240, 0.18),
+    0 0 28px rgba(255, 16, 240, 0.18), inset 0 2px 6px rgba(255, 255, 255, 0.06);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.pill-home:hover {
+  filter: brightness(1.03);
+  transform: translateY(-2px);
+}
+.pill-home:active {
+  transform: translateY(0);
+}
+
+/*Alignement horizontal des filtres*/
+.filter-buttons {
+  margin-left: 50px;
+}
+
+/*Bandeau hero avec cover et boutons actions*/
+.hero {
+  background: #222222;
+  border-radius: 15px;
+  padding: 1.2rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-sizing: border-box;
+  width: 595px;
+  height: 195px;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 4px solid #0765c3;
+  opacity: 0;
+  animation: fadeSlideIn 0.6s ease forwards;
+}
+
+.t-cover {
+  width: 28px;
+  height: 28px;
+  background: #2f2f2f;
+  border-radius: 6px;
+  flex: 0 0 28px;
+}
+.hero-cover {
+  width: 140px;
+  height: 140px;
+  background: #555;
+  border-radius: 5px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+
+.hero-info h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.hero-info p {
+  color: #ccc;
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+}
+
+/*Groupe des boutons Lecture / S'abonner*/
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-lecture {
+  background: #0765c3;
+  color: white;
+  font-weight: bold;
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.08s ease;
+}
+
+.btn-lecture:hover {
+  background: #055aa0;
+  transform: translateY(-1px);
+}
+
+.btn-sabonner {
+  background: black;
+  color: white;
+  font-weight: bold;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.08s ease;
+}
+
+.btn-sabonner:hover {
+  background: white;
+  color: black;
+}
+
+/*Sections de playlists*/
+.playlist-section {
+  opacity: 0;
+  animation: fadeSlideIn 0.6s ease forwards;
+}
+
+.playlist-section:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.playlist-section:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.playlist-section:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.playlist-section:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.playlist-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+}
+
+.playlist-section.popular h2 {
+  margin-bottom: 1.2rem;
+}
+
+.playlist-section.podcasts h2 {
+  margin-bottom: 1.1rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.playlist-section.recent h2 {
+  margin-bottom: 1.1rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.playlist-section.userplaylists h2 {
+  margin-bottom: 1.1rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/*Grille par défaut pour les covers*/
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.8rem;
+}
+
+.cover-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+
+.cover-btn:hover {
+  transform: scale(1.03);
+}
+
+/*Playlists populaire : alignement en flex wrap*/
+.playlist-section.popular .playlist-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+
+.playlist-section.popular .cover-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.8rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  color: #eee;
+  flex: 0 0 260px;
+  max-width: 100%;
+}
+
+.playlist-section.popular .cover-btn .cover-placeholder {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  background: #333;
+  flex: 0 0 80px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.playlist-section.popular .cover-btn .cover-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.playlist-section.popular .cover-btn .cover-title {
+  font-size: 1rem;
+  color: #eee;
+  display: block;
+  text-align: left;
+  margin: 0;
+}
+
+.playlist-section.popular .cover-btn .cover-title {
+  font-size: 1rem;
+  color: #eee;
+  display: block;
+}
+
+.cover-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #666;
+  border-radius: 10px;
+  margin-bottom: 0.4rem;
+}
+
+.cover-title {
+  font-size: 0.9rem;
+  color: #eee;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/*Scroll horizontal pour sections non-popular */
+.playlist-row {
+  position: relative;
+  padding: 0 44px;
+  box-sizing: border-box;
+}
+.playlist-grid.scrollable {
+  display: flex;
+  gap: 0.8rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 10px 0;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.playlist-grid.scrollable {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.playlist-grid.scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+.playlist-grid.scrollable .cover-btn {
+  flex: 0 0 auto;
+}
+
+.playlist-grid.scrollable .cover-item-wrapper {
+  flex: 0 0 auto;
+}
+
+.playlist-grid.scrollable .cover-placeholder {
+  width: 140px;
+  height: 140px;
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.playlist-grid.scrollable .cover-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.playlist-grid.scrollable .cover-title {
+  max-width: 140px;
+  display: block;
+  margin-top: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Wrapper pour grouper le cover et le créateur */
+.cover-item-wrapper {
+  flex: 0 0 auto;
+}
+
+/* Style pour le nom du créateur/artiste */
+.cover-creator {
+  display: block;
+  max-width: 140px;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: #999;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cover-creator:hover {
+  color: #1DB954;
+  text-decoration: underline;
+}
+
+/*Boutons scroll*/
+.scroll-btn {
+  /*Flèches de scroll masquées par défaut*/
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 56px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 22px;
+  display: none; /*JS toggle pour que les flèches apparaissent quand nécessaire*/
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.scroll-btn.left {
+  left: 8px;
+}
+.scroll-btn.right {
+  right: 8px;
+}
+.scroll-btn:hover {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.playlist-section:not(.popular) .playlist-row {
+  position: relative;
+  padding: 0 44px;
+  box-sizing: border-box;
+  overflow: visible;
+  width: 100%;
+}
+
+/*Force le défilement horizontal sur ces sections*/
+.playlist-section:not(.popular) .playlist-grid,
+.playlist-grid.scrollable {
+  display: flex !important;
+  flex-wrap: nowrap !important; /*Empêche le retour à la ligne*/
+  align-items: flex-start;
+  gap: 0.8rem;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+  padding: 10px 0;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+}
+
+/*Largeur fixe pour garder une ligne unique*/
+.playlist-section:not(.popular) .cover-btn,
+.playlist-grid.scrollable .cover-btn {
+  flex: 0 0 160px !important; /*Ajustable selon besoins*/
+  width: 160px !important;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.playlist-section:not(.popular) .cover-placeholder,
+.playlist-grid.scrollable .cover-placeholder {
+  width: 140px !important;
+  height: 140px !important;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.playlist-section:not(.popular) .cover-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playlist-section:not(.popular) .cover-title,
+.playlist-grid.scrollable .cover-title {
+  max-width: 140px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlist-section:not(.popular) .scroll-btn,
+.playlist-grid.scrollable + .scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 56px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 22px;
+  display: none; /*JS affichera au besoin*/
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 12;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.playlist-section:not(.popular) .scroll-btn.left {
+  left: 8px;
+}
+.playlist-section:not(.popular) .scroll-btn.right {
+  right: 8px;
+}
+.playlist-row:hover .scroll-btn { 
+  display: flex;
+}
+.playlist-grid.scrollable {
+  touch-action: pan-x;
+}
+
+
+@media (max-width: 1000px) {
+  .playlist-section:not(.popular) .cover-btn {
+    flex-basis: 140px !important;
+    width: 140px !important;
+  }
+  .playlist-section:not(.popular) .cover-placeholder {
+    width: 120px;
+    height: 120px;
+  }
+}
+@media (max-width: 700px) {
+  .accueil {
+    gap: 2rem;
+  }
+  .hero {
+    width: 420px;
+    height: auto;
+    min-height: 150px;
+    padding: 0.8rem;
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-cover {
+    width: 100px;
+    height: 100px;
+  }
+  .hero-info h1 {
+    font-size: 1.2rem;
+  }
+  .hero-info p {
+    font-size: 0.78rem;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .filter-buttons {
+    margin-left: 10px;
+  }
+  .playlist-section h2 {
+    font-size: 1rem;
+  }
+  .playlist-section:not(.popular) .cover-btn {
+    flex-basis: 120px !important;
+    width: 120px !important;
+  }
+  .playlist-section:not(.popular) .cover-placeholder {
+    width: 100px !important;
+    height: 100px !important;
+  }
+  .playlist-section:not(.popular) .cover-title {
+    font-size: 0.85rem;
+    max-width: 100px;
+  }
+  .playlist-section:not(.popular) .scroll-btn {
+    width: 32px;
+    height: 48px;
+    font-size: 20px;
+  }
+  .playlist-section.popular .cover-btn {
+    flex: 0 0 200px;
+    padding: 8px 10px;
+  }
+  .playlist-section.popular .cover-btn .cover-placeholder {
+    width: 65px;
+    height: 65px;
+  }
+  .playlist-section.popular .cover-btn .cover-title {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 480px) {
+  .accueil {
+    margin-left: 0;
+    padding: 0.6rem 0.3rem;
+    gap: 1.5rem;
+  }
+  .hero {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.6rem;
+    border: 2px solid #0765c3;
+  }
+  .hero-cover {
+    width: 80px;
+    height: 80px;
+  }
+  .hero-info h1 {
+    font-size: 1rem;
+  }
+  .hero-info p {
+    font-size: 0.7rem;
+  }
+  .btn-lecture {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8rem;
+  }
+  .filter-buttons {
+    margin-left: 0;
+  }
+  .pill-home {
+    padding: 3px 7px;
+    font-size: 0.8rem;
+  }
+  .playlist-section {
+    gap: 1.2rem;
+  }
+  .playlist-section h2 {
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+  }
+  .playlist-row {
+    padding: 0 30px;
+  }
+  .playlist-section:not(.popular) .cover-btn {
+    flex-basis: 92px !important;
+    width: 92px !important;
+  }
+  .playlist-section:not(.popular) .cover-placeholder {
+    width: 84px !important;
+    height: 84px !important;
+  }
+  .playlist-section:not(.popular) .cover-title {
+    font-size: 0.8rem;
+    max-width: 84px;
+  }
+  .scroll-btn {
+    width: 28px;
+    height: 40px;
+    font-size: 18px;
+  }
+  .scroll-btn.left {
+    left: 4px;
+  }
+  .scroll-btn.right {
+    right: 4px;
+  }
+  .playlist-section.popular .cover-btn {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding: 6px 8px;
+  }
+  .playlist-section.popular .cover-btn .cover-placeholder {
+    width: 60px;
+    height: 60px;
+  }
+  .playlist-section.popular .cover-btn .cover-title {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .accueil {
+    gap: 1.2rem;
+  }
+  .hero {
+    padding: 0.5rem;
+  }
+  .hero-cover {
+    width: 70px;
+    height: 70px;
+  }
+  .hero-info h1 {
+    font-size: 0.95rem;
+  }
+  .hero-info p {
+    font-size: 0.68rem;
+  }
+  .btn-lecture,
+  .btn-sabonner {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.75rem;
+  }
+  .playlist-section:not(.popular) .cover-btn {
+    flex-basis: 80px !important;
+    width: 80px !important;
+  }
+  .playlist-section:not(.popular) .cover-placeholder {
+    width: 72px !important;
+    height: 72px !important;
+  }
+  .playlist-section:not(.popular) .cover-title {
+    font-size: 0.75rem;
+    max-width: 72px;
+  }
+}
+
+/*Animation d'apparition verticale douce*/
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

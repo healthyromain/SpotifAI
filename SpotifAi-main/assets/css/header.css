@@ -1,0 +1,333 @@
+/*Barre supérieure fixée avec fond noir*/
+.topbar {
+  background: black;
+  backdrop-filter: blur(8px);
+  height: 64px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/*Parties gauche et droite de la topbar*/
+.top-left,
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.top-right {
+  margin-right: 40px;
+}
+
+/*Boutons d'icône avec effet hover*/
+.icon-btn {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: white;
+  transition: background 0.18s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.icon-btn img {
+  width: 40px;
+  height: 40px;
+  display: block;
+  object-fit: contain;
+}
+
+/*Image de menu sans bouton*/
+.icon-img-wrapper {
+  padding: 6px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-img {
+  width: 40px;
+  height: 40px;
+  display: block;
+  object-fit: contain;
+}
+
+/*Conteneur centré pour la barre de recherche*/
+.search-container {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 60;
+  pointer-events: auto;
+}
+
+.search-container .icon-btn {
+  margin: 0;
+  padding: 6px;
+  border-radius: 12px;
+}
+
+/*Barre de recherche avec fond bleu*/
+.search-bar {
+  background: #4765c5 !important;
+  padding: 12px 20px;
+  border-radius: 36px;
+  width: 300px;
+  min-width: 300px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 14px 40px rgba(71, 101, 197, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: width 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+}
+
+.search-bar svg,
+.search-bar img {
+  width: 20px;
+  height: 20px;
+  opacity: 0.98;
+  flex: 0 0 auto;
+}
+
+.search-bar input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 15px;
+  width: 100%;
+  text-align: left;
+  caret-color: #ffffff;
+  padding: 0;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-bar input::placeholder {
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-bar img {
+  opacity: 0.95;
+}
+
+.upload-blue img {
+  filter: invert(26%) sepia(100%) saturate(500%) hue-rotate(180deg);
+}
+
+/*Affichage du pseudo de l'utilisateur*/
+.user-pseudo {
+  color: white;
+  margin-right: 15px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@media (max-width: 1600px) {
+  .search-bar {
+    width: 360px;
+    padding: 12px 20px;
+    border-radius: 34px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 1400px) {
+  .search-bar {
+    width: 360px;
+    padding: 12px 18px;
+    border-radius: 32px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .icon-btn img {
+    width: 34px;
+    height: 34px;
+  }
+  .search-bar {
+    width: 280px;
+    min-width: 280px;
+    padding: 10px 16px;
+    border-radius: 30px;
+    gap: 10px;
+    height: 42px;
+  }
+  .search-bar input {
+    font-size: 14px;
+  }
+  .top-right {
+    margin-right: 20px;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .search-bar {
+    width: 220px;
+    min-width: 220px;
+    padding: 9px 14px;
+    height: 38px;
+  }
+  .search-bar input {
+    font-size: 13px;
+  }
+  .top-right {
+    margin-right: 10px;
+    gap: 10px;
+  }
+  .user-pseudo {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    padding: 0 12px;
+  }
+  .icon-btn img {
+    width: 30px;
+    height: 30px;
+  }
+  .icon-img {
+    width: 32px;
+    height: 32px;
+  }
+  .search-bar {
+    width: 180px;
+    min-width: 180px;
+    padding: 8px 12px;
+    height: 36px;
+  }
+  .top-left,
+  .top-right {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0 10px;
+    height: 60px;
+  }
+  .icon-btn img {
+    width: 28px;
+    height: 28px;
+  }
+  .icon-img {
+    width: 30px;
+    height: 30px;
+  }
+  .search-container {
+    margin: 0 6px;
+  }
+  .search-bar {
+    width: 160px;
+    min-width: 160px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    height: 34px;
+  }
+  .search-bar input {
+    font-size: 12px;
+  }
+  .top-left,
+  .top-right {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .icon-btn img {
+    width: 26px;
+    height: 26px;
+  }
+  .icon-img {
+    width: 28px;
+    height: 28px;
+  }
+  .search-bar {
+    width: 140px;
+    min-width: 140px;
+    padding: 6px 10px;
+    height: 32px;
+  }
+  .search-bar input {
+    font-size: 11px;
+  }
+  .search-bar svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .search-bar {
+    width: 36px;
+    min-width: 36px;
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    height: 36px;
+  }
+  .search-bar input {
+    display: none;
+  }
+  .search-bar svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  .topbar {
+    height: 56px;
+    padding: 0 8px;
+  }
+  .icon-btn img {
+    width: 24px;
+    height: 24px;
+  }
+  .icon-img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/*Animation d'apparition verticale douce*/
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
